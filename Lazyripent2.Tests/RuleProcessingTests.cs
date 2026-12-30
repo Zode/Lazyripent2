@@ -1189,6 +1189,7 @@ public class RuleProcessingTests
 			match ""classname"" ""multi_manager""
 			replace ""test5"" ""2#test""
 			new ""test6#0"" ""1#test""
+			new ""test7"" ""2.0#test""
 		}");
 
 		List<Entity> entities = ruleFile.ApplyRules("", mapFile.GetEntities());
@@ -1210,6 +1211,7 @@ public class RuleProcessingTests
 			Assert.That(entities[0].GetValue("test4"), Is.EqualTo("2.0#test"));
 			Assert.That(entities[0].GetValue("test5"), Is.EqualTo("2#test"));
 			Assert.That(entities[0].GetValue("test6#0"), Is.EqualTo("1#test"));
+			Assert.That(entities[0].GetValue("test7"), Is.EqualTo("2.0#test"));
 		});
 	}
 }
