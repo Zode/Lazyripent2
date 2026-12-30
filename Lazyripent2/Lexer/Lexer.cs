@@ -232,15 +232,25 @@ public class LexerScanner
 		}
 
 		//multi_manager hack: if there is a hashtag, we treat this as a string instead of a number.
-		if(Peek() == '#' && IsAlphaNumeric(PeekNext()))
+		bool CheckForMultiManagerHack()
 		{
-			while(!IsAtEnd())
+			if(Peek() == '#' && IsAlphaNumeric(PeekNext()))
 			{
-				Advance();
+				while(!IsAtEnd())
+				{
+					Advance();
+				}
+
+				string value = Source[(_startCaretIndex + 1)..(_currentCaretIndex - 1)];
+				AddToken(TokenType.String, value);
+				return true;
 			}
 
-			string value = Source[(_startCaretIndex + 1)..(_currentCaretIndex - 1)];
-			AddToken(TokenType.String, value);
+			return false;
+		}
+
+		if(CheckForMultiManagerHack())
+		{
 			return;
 		}
 
@@ -252,6 +262,11 @@ public class LexerScanner
 			while(IsDigit(Peek()) || Peek() == 'e' || Peek() == '-')
 			{
 				Advance();
+			}
+
+			if(CheckForMultiManagerHack())
+			{
+				return;
 			}
 
 			if(!double.TryParse(Source[_startCaretIndex.._currentCaretIndex], out double doubleValue))
